@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Inoyat ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #f9e9ed, #f8f1e9, #eee8f5);
+    color: #654e5d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.82);
+    width: 100%;
+    max-width: 520px;
+    padding: 35px 28px;
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(130,90,110,0.12);
+    text-align: center;
+    border: 1px solid white;
+    animation: appear .5s ease;
+}
+
+@keyframes appear {
+    from {opacity:0; transform:translateY(15px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: #a56e86;
+}
+
+h1 { font-size: 36px; }
+
+.subtitle {
+    color: #a58b98;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.progress {
+    height: 6px;
+    background: #f1e2e8;
+    border-radius: 20px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #c58ba4;
+    width: 0%;
+    transition: .4s;
+}
+
+.question {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 25px 0;
+    line-height: 1.5;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    background: #fff9fb;
+    border: 1px solid #efdce5;
+    color: #795b6c;
+    padding: 15px;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.answer:hover {
+    background: #f5e4eb;
+    transform: translateY(-2px);
+}
+
+.answer:disabled {
+    cursor: default;
+    opacity: .8;
+}
+
+.answer.correct {
+    background: #e8f3e9;
+    border-color: #a7c9aa;
+}
+
+.answer.wrong {
+    background: #f8e4e4;
+    border-color: #dfa6a6;
+}
+
+.feedback {
+    min-height: 28px;
+    margin-top: 15px;
+    font-weight: 800;
+}
+
+.next {
+    display: none;
+    margin: 18px auto 0;
+    background: #b77e97;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.next:hover { background: #9e637e; }
+
+.heart {
+    font-size: 42px;
+    color: #ce8ba6;
+    margin: 10px;
+}
+
+.hidden { display: none; }
+
+.final-photo {
+    width: 100%;
+    max-height: 390px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-top: 15px;
+    border: 5px solid white;
+    box-shadow: 0 8px 25px #cba6b555;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #856b79;
+}
+
+.small {
+    font-size: 12px;
+    color: #b39aa6;
+    margin-top: 20px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: floatUp 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(30deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="start">
+    <div class="heart">♡</div>
+    <p class="subtitle">A little birthday surprise</p>
+    <h1>Для Иноят</h1>
+    <p class="message">
+        Сегодня особенный день, поэтому мы подготовили
+        небольшой тест. Посмотрим, насколько хорошо
+        ты знаешь себя? ♡
+    </p>
+    <button class="next" style="display:inline-block"
+    onclick="startQuiz()">Начать опрос ✨</button>
+</div>
+
+<div class="card hidden" id="quiz">
+    <p class="subtitle">Birthday quiz ♡</p>
+    <div id="number">Вопрос 1</div>
+    <div class="progress">
+        <div class="progress-fill" id="fill"></div>
+    </div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next" id="next" onclick="nextQuestion()">
+        Далее →
+    </button>
+    <p class="small">Made with love for Inoyat ♡</p>
+</div>
+
+<div class="card hidden" id="birthday">
+    <div class="heart">♡</div>
+    <p class="subtitle">Special day</p>
+    <h1>С днём рождения, Иноят!</h1>
+
+    <p class="message">
+        Пусть в твоей жизни будет как можно больше
+        счастливых моментов, искренних улыбок,
+        исполнения желаний и незабываемых приключений.
+        <br><br>
+        Желаем тебе море радости, настоящих друзей,
+        успехов во всём и побольше поводов улыбаться!
+        <br><br>
+        Оставайся такой же замечательной!
+        <br>
+        С любовью ♡
+    </p>
+
+    <h2>И небольшой сюрприз для тебя...</h2>
+
+    <div style="position:relative">
+        <img class="final-photo"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Jeon_Jung-kook_at_BBMAs,_1_May_2019_02.jpg"
+        alt="Jungkook"
+        onerror="this.style.display='none';document.getElementById('photoError').style.display='block'">
+
+        <div style="position:absolute;bottom:12px;right:15px;
+        font-size:45px;text-shadow:0 2px 8px #fff">❤️</div>
+    </div>
+    <p id="photoError" class="small" style="display:none">
+        Фото не загрузилось. Можно добавить свою фотографию Чонгука.
+    </p>
+
+    <p class="small">Happy Birthday, Inoyat ♡</p>
+</div>
+
+<script>
+const questions = [
+{
+    number: 1,
+    text: "Когда у Иноят день рождения?",
+    options: ["8 января", "8 февраля", "18 января", "28 декабря"],
+    correct: 0
+},
+{
+    number: 2,
+    text: "Какая любимая музыкальная группа Иноят?",
+    options: ["BLACKPINK", "BTS", "Stray Kids", "EXO"],
+    correct: 1
+},
+{
+    number: 3,
+    text: "В каком классе Иноят пришла в Silk Way?",
+    options: ["5 класс", "6 класс", "7 класс", "8 класс"],
+    correct: 2
+},
+{
+    number: 4,
+    text: "Одна из лучших дорам по мнению Иноят?",
+    options: ["Истинная красота", "Слабый герой", "Потомки солнца", "Алхимия душ"],
+    correct: 1
+},
+{
+    number: 5,
+    text: "Какой город Иноят считает лучшим?",
+    options: ["Алматы", "Астана", "Шымкент", "Тараз"],
+    correct: 1
+},
+{
+    number: 6,
+    text: "Какой шоколад любит Иноят?",
+    options: [
+        "Milka и Oreo",
+        "Snickers и Kinder Bueno",
+        "KitKat и Twix",
+        "Mars и Bounty"
+    ],
+    correct: 1
+},
+{
+    number: 7,
+    text: "Какой любимый напиток Иноят?",
+    options: [
+        "Fanta",
+        "Sprite",
+        "Обычная Coca-Cola",
+        "Pepsi"
+    ],
+    correct: 2
+},
+{
+    number: 11,
+    text: "У какой королевы дорам и главной фанатки Чонгука день рождения?",
+    options: ["Иноят"],
+    correct: 0,
+    special: true
+}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+    showQuestion();
+}
+
+function showQuestion() {
+    answered = false;
+    const q = questions[current];
+
+    document.getElementById("number").textContent =
+        "Вопрос " + q.number + " из 11";
+
+    document.getElementById("question").textContent = q.text;
+    document.getElementById("fill").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("next").style.display = "none";
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = "answer";
+        btn.textContent = option;
+        btn.onclick = () => chooseAnswer(index, btn);
+        answers.appendChild(btn);
+    });
+}
+
+function chooseAnswer(index, button) {
+    if (answered) return;
+    answered = true;
+
+    const q = questions[current];
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach(btn => btn.disabled = true);
+
+    if (index === q.correct) {
+        score++;
+        button.classList.add("correct");
+        document.getElementById("feedback").textContent =
+            q.special ? "Конечно же, Иноят! ❤️" : "Правильно! ♡";
+    } else {
+        button.classList.add("wrong");
+        buttons[q.correct].classList.add("correct");
+        document.getElementById("feedback").textContent =
+            "Не совсем! Правильный ответ отмечен зелёным ♡";
+    }
+
+    document.getElementById("next").style.display = "block";
+
+    if (current === questions.length - 1) {
+        document.getElementById("next").textContent =
+            "Получить поздравление ♡";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("quiz").classList.add("hidden");
+        document.getElementById("birthday").classList.remove("hidden");
+        hearts();
+    }
+}
+
+function hearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.textContent = ["♡", "♥", "💗", "💕"][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 500);
+}
+</script>
+</body>
+</html>
